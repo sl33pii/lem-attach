@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stands in for wl-paste: a clipboard that holds $DEMO_CLIPBOARD_IMAGE (a PNG).
+[ -n "${DEMO_CLIPBOARD_IMAGE:-}" ] && [ -f "$DEMO_CLIPBOARD_IMAGE" ] || { echo "Nothing is copied" >&2; exit 1; }
+case "$1" in
+    --list-types) echo image/png ;;
+    --type) cat "$DEMO_CLIPBOARD_IMAGE" ;;
+esac
